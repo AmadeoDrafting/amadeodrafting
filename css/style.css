@@ -918,3 +918,15 @@ text-align:right;
 .quote-chat .chat-options button{background:#f5f5f5}
 .quote-chat .bot-message{background:#eaeaea}
 .quote-box{border:1px solid #e0e0e0}
+
+/* El punto naranja no salta solo a otra linea */
+h1 .dot{display:none}
+h1 span:has(+ .dot)::after{content:"\2060\25CF";color:#ff4d00;font-size:.45em}
+@media (max-width:768px){
+.about-section h1{font-size:40px}
+.quote-box .quote-chat{height:660px}
+.about-section .about-grid{grid-template-columns:minmax(0,1fr)}
+.quote-chat .chat-messages{padding:18px}
+.quote-chat .chat-input{padding:10px;gap:6px}
+.quote-chat #chat-input{min-width:0}
+}

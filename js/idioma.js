@@ -7,7 +7,7 @@ const TEXTOS = {
     "footer_line1": "Precision that",
     "footer_line2": "takes shape",
     "footer_quote": "Request a quote →",
-    "contact": "Last step: type your name and your email or phone number to send the request.",
+    "contact": "CONTACT",
     "links": "LINKS",
     "made_in": "MADE IN MONTRÉAL",
     "hero_line1": "Precision that",
@@ -83,7 +83,8 @@ const TEXTOS = {
     "ack2": "Got it, that helps.",
     "ack3": "Great, thanks for the details.",
     "file_added": "Received. You can attach more or keep typing.",
-    "pick": "Thanks, I noted that. Now choose one of the options:"
+    "pick": "Thanks, I noted that. Now choose one of the options:",
+    "ask_contact": "Last step: type your name and your email or phone number to send the request."
   },
   "fr": {
     "restart": "🔄 Recommencer",
@@ -93,7 +94,7 @@ const TEXTOS = {
     "footer_line1": "La précision qui",
     "footer_line2": "prend forme",
     "footer_quote": "Demander un devis →",
-    "contact": "Dernière étape : écrivez votre nom et votre courriel ou téléphone pour envoyer la demande.",
+    "contact": "CONTACT",
     "links": "LIENS",
     "made_in": "FAIT À MONTRÉAL",
     "hero_line1": "La précision qui",
@@ -169,7 +170,8 @@ const TEXTOS = {
     "ack2": "C’est noté, ça aide.",
     "ack3": "Parfait, merci pour ces détails.",
     "file_added": "Reçu. Vous pouvez en joindre d’autres ou continuer à écrire.",
-    "pick": "Merci, c’est noté. Choisissez maintenant une option :"
+    "pick": "Merci, c’est noté. Choisissez maintenant une option :",
+    "ask_contact": "Dernière étape : écrivez votre nom et votre courriel ou téléphone pour envoyer la demande."
   },
   "es": {
     "restart": "🔄 Cotizar de nuevo",
@@ -179,7 +181,7 @@ const TEXTOS = {
     "footer_line1": "Precisión que",
     "footer_line2": "toma forma",
     "footer_quote": "Pedir cotización →",
-    "contact": "Último paso: escribe tu nombre y tu correo o teléfono para enviar la solicitud.",
+    "contact": "CONTACTO",
     "links": "ENLACES",
     "made_in": "HECHO EN MONTREAL",
     "hero_line1": "Precisión que",
@@ -255,7 +257,8 @@ const TEXTOS = {
     "ack2": "Entendido, eso ayuda.",
     "ack3": "Perfecto, gracias por los detalles.",
     "file_added": "Recibido. Puedes adjuntar más o seguir escribiendo.",
-    "pick": "Gracias, lo anoté. Ahora elige una opción:"
+    "pick": "Gracias, lo anoté. Ahora elige una opción:",
+    "ask_contact": "Último paso: escribe tu nombre y tu correo o teléfono para enviar la solicitud."
   }
 };
 

@@ -114,7 +114,7 @@ form.addEventListener("submit", e => {
   pedido.notas.push((paso >= 1 && paso <= 3 ? TEXTOS.en["q" + paso] + "\n" : "") + msg);
   if (paso >= 1 && paso <= 3) {
     const n = paso++;
-    responder(() => { di("bot", "ack" + n); preguntar(n < 3 ? "q" + (n + 1) : "contact", []); });
+    responder(() => { di("bot", "ack" + n); preguntar(n < 3 ? "q" + (n + 1) : "ask_contact", []); });
   } else if (hayContacto(msg)) { pintar(); enviar(); }
   else if (paso === 4) responder(() => di("bot", "need_contact"));
   else responder(() => di("bot", "pick"));
