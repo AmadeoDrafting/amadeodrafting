@@ -912,3 +912,9 @@ text-align:right;
 #lang-switch button:hover{color:#555}
 #lang-switch button.activo{color:#111;font-weight:700;border-bottom-color:#ff4d00}
 @media (max-width:768px){#lang-switch{gap:8px}#lang-switch button{font-size:11px}}
+
+/* Cajas y botones con el mismo color de fondo de la pagina */
+.quote-box,.btn-light,.quote-chat .chat-input,.quote-chat #chat-input{background:#f5f5f5}
+.quote-chat .chat-options button{background:#f5f5f5}
+.quote-chat .bot-message{background:#eaeaea}
+.quote-box{border:1px solid #e0e0e0}
