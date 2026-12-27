@@ -1,5 +1,7 @@
 const TEXTOS = {
   "en": {
+    "restart": "🔄 Start over",
+    "again": "Do you want another quote?",
     "bottom_text_1": "ENGINEERING DESIGN · MECHANICAL DRAFTING · 3D MODELING",
     "bottom_text_2": "MONTRÉAL · SERVING CANADA",
     "footer_line1": "Precision that",
@@ -84,6 +86,8 @@ const TEXTOS = {
     "pick": "Thanks, I noted that. Now choose one of the options:"
   },
   "fr": {
+    "restart": "🔄 Recommencer",
+    "again": "Voulez-vous un autre devis ?",
     "bottom_text_1": "CONCEPTION MÉCANIQUE · DESSIN TECHNIQUE · MODÉLISATION 3D",
     "bottom_text_2": "MONTRÉAL · AU SERVICE DU CANADA",
     "footer_line1": "La précision qui",
@@ -168,6 +172,8 @@ const TEXTOS = {
     "pick": "Merci, c’est noté. Choisissez maintenant une option :"
   },
   "es": {
+    "restart": "🔄 Cotizar de nuevo",
+    "again": "¿Quieres hacer otra cotización?",
     "bottom_text_1": "DISEÑO MECÁNICO · DIBUJO TÉCNICO · MODELADO 3D",
     "bottom_text_2": "MONTREAL · ATENDEMOS EN CANADÁ",
     "footer_line1": "Precisión que",

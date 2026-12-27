@@ -26,7 +26,9 @@ function pintar() {
   });
   const caja = document.createElement("div");
   caja.className = "chat-options";
-  opciones.forEach(key => {
+  // el boton de reinicio aparece en cuanto el cliente ha empezado
+  const botones = log.length > 1 ? [...opciones, "restart"] : opciones;
+  botones.forEach(key => {
     const b = document.createElement("button");
     b.type = "button";
     b.innerText = t(key);
@@ -43,6 +45,7 @@ function inicio() {
 }
 
 function elegir(key) {
+  if (key === "restart") { inicio(); pintar(); return; }
   di("user", key);
   if (key === "adjust") inicio();
   else if (key === "opt_custom" || key === "custom") { pedido.resumen.push("Custom project"); preguntas(); }
@@ -130,6 +133,6 @@ file.addEventListener("change", () => {
 });
 
 inicio();
-if (new URLSearchParams(location.search).has("sent")) { di("bot", "sent"); history.replaceState(null, "", location.pathname); }
+if (new URLSearchParams(location.search).has("sent")) { log = []; opciones = []; di("bot", "sent"); di("bot", "again"); history.replaceState(null, "", location.pathname); }
 window.alCambiarIdioma = pintar;
 pintar();
