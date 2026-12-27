@@ -8,7 +8,7 @@
 
 <title>Request a Quote | Amadeo Drafting & Design</title>
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 
 <style>
 
@@ -139,11 +139,11 @@ What type of drafting do you need?
 </div>
 
 <div class="chat-options">
-  <button onclick="sendMessage('shop drawings')">Shop Drawings</button>
-  <button onclick="sendMessage('3d modeling')">3D Modeling (SolidWorks)</button>
-  <button onclick="sendMessage('steel')">Structural Steel Detailing</button>
-  <button onclick="sendMessage('architecture')">Architectural Drafting</button>
-  <button onclick="sendMessage('custom project')">Custom Project</button>
+  <button onclick="sendMessage('shop drawings')" data-key="opt_shop">Shop Drawings</button>
+  <button onclick="sendMessage('3d modeling')" data-key="opt_3d">3D Modeling (SolidWorks)</button>
+  <button onclick="sendMessage('steel')" data-key="opt_steel">Structural Steel Detailing</button>
+  <button onclick="sendMessage('architecture')" data-key="opt_arch">Architectural Drafting</button>
+  <button onclick="sendMessage('custom project')" data-key="opt_custom">Custom Project</button>
 </div>
 
 </div>
@@ -192,176 +192,6 @@ Send
 </section>
 
 <div id="footer"></div>
-
-<script>
-
-/* NAVBAR */
-
-fetch("navbar.html")
-.then(res => res.text())
-.then(data => {
-
-document.getElementById("navbar").innerHTML = data;
-
-/* activar menu */
-
-const links = document.querySelectorAll(".menu a");
-
-let current = window.location.pathname.split("/").pop();
-
-if(current===""){
-current="index.html";
-}
-
-links.forEach(link=>{
-if(link.getAttribute("href")===current){
-link.classList.add("active");
-}
-});
-
-/* -------- TRADUCCIÓN -------- */
-
-let lang = localStorage.getItem("lang") || "en";
-
-const translations = {
-
-en:{
-bottom_text_1: "ENGINEERING DESIGN · MECHANICAL DRAFTING · 3D MODELING",
-bottom_text_2: "MONTRÉAL · SERVING CANADA",
-footer_line1: "Precision that",
-footer_line2: "takes shape",
-footer_quote: "Request a quote →",
-contact: "CONTACT",
-links: "LINKS",
-made_in: "MADE IN MONTRÉAL",
-portfolio:"Portfolio",
-services:"Services",
-about:"About",
-quote:"Get a quote",
-
-request_quote:"REQUEST A QUOTE",
-quote_title:"Tell us about your",
-quote_title2:"project",
-
-quote_subtitle:"Chat with our intake assistant — it takes about 90 seconds. Attach drawings, references or 3D files anytime.",
-
-describe_project:"Describe your project and we'll estimate it.",
-
-bot_intro:"Hi — I'm Amadeo Drafting’s intake assistant. What type of drafting do you need?",
-
-input_placeholder:"Type your reply...",
-send_btn:"Send"
-},
-
-fr:{
-bottom_text_1: "CONCEPTION MÉCANIQUE · DESSIN TECHNIQUE · MODÉLISATION 3D",
-bottom_text_2: "MONTRÉAL · AU SERVICE DU CANADA",
-footer_line1: "La précision qui",
-footer_line2: "prend forme",
-footer_quote: "Demander un devis →",
-contact: "CONTACT",
-links: "LIENS",
-made_in: "FAIT À MONTRÉAL",
-portfolio:"Portfolio",
-services:"Services",
-about:"À propos",
-quote:"Demander un devis",
-
-request_quote:"DEMANDE DE DEVIS",
-quote_title:"Parlez-nous de votre",
-quote_title2:"projet",
-
-quote_subtitle:"Discutez avec notre assistant — cela prend environ 90 secondes. Ajoutez des plans ou fichiers 3D à tout moment.",
-
-describe_project:"Décrivez votre projet et nous l’estimerons.",
-
-bot_intro:"Bonjour — je suis l’assistant Amadeo Drafting. Quel type de dessin technique vous faut-il?",
-
-input_placeholder:"Tapez votre réponse...",
-send_btn:"Envoyer"
-}
-
-};
-
-function applyLanguage(){
-
-document.querySelectorAll("[data-key]").forEach(el=>{
-
-const key = el.getAttribute("data-key");
-
-if(translations[lang][key]){
-el.innerText = translations[lang][key];
-}
-
-});
-
-document.querySelectorAll("[data-key-placeholder]").forEach(el=>{
-
-const key = el.getAttribute("data-key-placeholder");
-
-if(translations[lang][key]){
-el.placeholder = translations[lang][key];
-}
-
-});
-
-const btn = document.getElementById("lang-switch");
-
-if(btn){
-
-btn.innerText = lang === "en" ? "FR" : "EN";
-
-btn.onclick=function(){
-
-lang = lang === "en" ? "fr" : "en";
-
-localStorage.setItem("lang",lang);
-
-applyLanguage();
-
-};
-
-}
-
-}
-
-applyLanguage();
-
-});
-
-/* FOOTER */
-
-fetch("footer.html")
-.then(res => res.text())
-.then(data => {
-  document.getElementById("footer").innerHTML = data;
-
-  if(typeof applyLanguage === "function"){
-    applyLanguage();
-  }
-});
-
-</script>
-
-<script>
-document.addEventListener("click", function(e){
-
-  const menu = document.querySelector(".mobile-menu");
-
-  if(e.target.closest(".menu-toggle")){
-    if(menu){
-      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
-    }
-  }
-
-  if(e.target.closest(".mobile-menu a")){
-    if(menu){
-      menu.style.display = "none";
-    }
-  }
-
-});
-</script>
 
 <!-- CHAT IA -->
 <script>
@@ -419,7 +249,7 @@ async function sendMessage(message){
   // mensaje bot (loading)
   const botMsg = document.createElement("div");
   botMsg.className = "bot-message";
-  botMsg.innerText = "Typing...";
+  botMsg.innerText = t("typing");
   chat.appendChild(botMsg);
 
   try {
@@ -460,7 +290,7 @@ if (fileInput.files.length > 0 || message.length > 30 || hasEmail || hasPhone) {
 
     const successMsg = document.createElement("div");
     successMsg.className = "bot-message";
-    successMsg.innerText = "✅ Your request has been sent successfully!";
+    successMsg.innerText = t("sent");
 
     chat.appendChild(successMsg);
 
@@ -472,7 +302,7 @@ if (fileInput.files.length > 0 || message.length > 30 || hasEmail || hasPhone) {
 
     const warnMsg = document.createElement("div");
     warnMsg.className = "bot-message";
-    warnMsg.innerText = "Please provide your email or phone number so we can contact you.";
+    warnMsg.innerText = t("need_contact");
 
     chat.appendChild(warnMsg);
 
@@ -486,7 +316,7 @@ if (fileInput.files.length > 0 || message.length > 30 || hasEmail || hasPhone) {
     }
 
   } catch (error) {
-    botMsg.innerText = "Error connecting to AI.";
+    botMsg.innerText = t("error");
     input.disabled = false;
   }
 
@@ -518,25 +348,27 @@ function removeOptions(){
 function resetChat(){
 
   chat.innerHTML = `
-    <div class="bot-message">
+    <div class="bot-message" data-key="bot_intro">
       Hi — I'm Amadeo Drafting’s intake assistant.  
       What type of drafting do you need?
     </div>
 
     <div class="chat-options">
-      <button onclick="sendMessage('shop drawings')">Shop Drawings</button>
-      <button onclick="sendMessage('3d modeling')">3D Modeling (SolidWorks)</button>
-      <button onclick="sendMessage('steel')">Structural Steel Detailing</button>
-      <button onclick="sendMessage('architecture')">Architectural Drafting</button>
-      <button onclick="sendMessage('custom project')">Custom Project</button>
+      <button onclick="sendMessage('shop drawings')" data-key="opt_shop">Shop Drawings</button>
+      <button onclick="sendMessage('3d modeling')" data-key="opt_3d">3D Modeling (SolidWorks)</button>
+      <button onclick="sendMessage('steel')" data-key="opt_steel">Structural Steel Detailing</button>
+      <button onclick="sendMessage('architecture')" data-key="opt_arch">Architectural Drafting</button>
+      <button onclick="sendMessage('custom project')" data-key="opt_custom">Custom Project</button>
     </div>
   `;
 
   document.getElementById("final-message").value = "";
   document.getElementById("file-input").value = "";
+  applyLanguage();
 
 }
   
 </script>
+<script src="js/idioma.js"></script>
 </body>
 </html>
