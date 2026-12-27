@@ -5,7 +5,7 @@ const TEXTOS = {
     "footer_line1": "Precision that",
     "footer_line2": "takes shape",
     "footer_quote": "Request a quote →",
-    "contact": "Please type your email or phone number. You can attach a file with 📎 first.",
+    "contact": "Last step: type your name and your email or phone number to send the request.",
     "links": "LINKS",
     "made_in": "MADE IN MONTRÉAL",
     "hero_line1": "Precision that",
@@ -53,7 +53,7 @@ const TEXTOS = {
     "opt_custom": "Custom Project",
     "typing": "Typing...",
     "sent": "✅ Your request has been sent successfully!",
-    "need_contact": "Please provide your email or phone number so we can contact you.",
+    "need_contact": "I still need an email or phone number to reach you.",
     "error": "Error connecting to AI.",
     "project": "project",
     "projects": "projects",
@@ -73,7 +73,15 @@ const TEXTOS = {
     "adjust": "Adjust project",
     "custom": "Custom project",
     "custom_msg": "Describe your project and include your email or phone number. You can attach a file with 📎.",
-    "file_big": "The file is over 10 MB. Please send a smaller one."
+    "file_big": "Attach up to 5 files, 10 MB in total.",
+    "q1": "Tell me about your project: what is it and what will it be used for?",
+    "q2": "What material is it, and what are the approximate dimensions or number of parts?",
+    "q3": "What do you already have (sketches, measurements, 3D files) and what do you need delivered? Attach files with 📎.",
+    "ack1": "Sounds good.",
+    "ack2": "Got it, that helps.",
+    "ack3": "Great, thanks for the details.",
+    "file_added": "Received. You can attach more or keep typing.",
+    "pick": "Thanks, I noted that. Now choose one of the options:"
   },
   "fr": {
     "bottom_text_1": "CONCEPTION MÉCANIQUE · DESSIN TECHNIQUE · MODÉLISATION 3D",
@@ -81,7 +89,7 @@ const TEXTOS = {
     "footer_line1": "La précision qui",
     "footer_line2": "prend forme",
     "footer_quote": "Demander un devis →",
-    "contact": "Écrivez votre courriel ou téléphone. Vous pouvez d’abord joindre un fichier avec 📎.",
+    "contact": "Dernière étape : écrivez votre nom et votre courriel ou téléphone pour envoyer la demande.",
     "links": "LIENS",
     "made_in": "FAIT À MONTRÉAL",
     "hero_line1": "La précision qui",
@@ -129,7 +137,7 @@ const TEXTOS = {
     "opt_custom": "Projet sur mesure",
     "typing": "En train d’écrire...",
     "sent": "✅ Votre demande a été envoyée !",
-    "need_contact": "Veuillez indiquer votre courriel ou téléphone pour qu’on vous contacte.",
+    "need_contact": "Il me faut encore un courriel ou un téléphone pour vous joindre.",
     "error": "Erreur de connexion avec l’assistant.",
     "project": "projet",
     "projects": "projets",
@@ -149,7 +157,15 @@ const TEXTOS = {
     "adjust": "Modifier le projet",
     "custom": "Projet sur mesure",
     "custom_msg": "Décrivez votre projet et indiquez votre courriel ou téléphone. Vous pouvez joindre un fichier avec 📎.",
-    "file_big": "Le fichier dépasse 10 Mo. Envoyez-en un plus petit."
+    "file_big": "Joignez jusqu’à 5 fichiers, 10 Mo au total.",
+    "q1": "Parlez-moi de votre projet : qu’est-ce que c’est et à quoi servira-t-il ?",
+    "q2": "Quel est le matériau, et quelles sont les dimensions ou le nombre de pièces approximatifs ?",
+    "q3": "Qu’avez-vous déjà (croquis, mesures, fichiers 3D) et que souhaitez-vous recevoir ? Joignez vos fichiers avec 📎.",
+    "ack1": "Très bien.",
+    "ack2": "C’est noté, ça aide.",
+    "ack3": "Parfait, merci pour ces détails.",
+    "file_added": "Reçu. Vous pouvez en joindre d’autres ou continuer à écrire.",
+    "pick": "Merci, c’est noté. Choisissez maintenant une option :"
   },
   "es": {
     "bottom_text_1": "DISEÑO MECÁNICO · DIBUJO TÉCNICO · MODELADO 3D",
@@ -157,7 +173,7 @@ const TEXTOS = {
     "footer_line1": "Precisión que",
     "footer_line2": "toma forma",
     "footer_quote": "Pedir cotización →",
-    "contact": "Escribe tu correo o teléfono. Antes puedes adjuntar un archivo con 📎.",
+    "contact": "Último paso: escribe tu nombre y tu correo o teléfono para enviar la solicitud.",
     "links": "ENLACES",
     "made_in": "HECHO EN MONTREAL",
     "hero_line1": "Precisión que",
@@ -205,7 +221,7 @@ const TEXTOS = {
     "opt_custom": "Proyecto a medida",
     "typing": "Escribiendo...",
     "sent": "✅ ¡Tu solicitud se envió!",
-    "need_contact": "Déjanos tu correo o teléfono para contactarte.",
+    "need_contact": "Todavía me falta un correo o teléfono para contactarte.",
     "error": "Error al conectar con el asistente.",
     "project": "proyecto",
     "projects": "proyectos",
@@ -225,7 +241,15 @@ const TEXTOS = {
     "adjust": "Ajustar proyecto",
     "custom": "Proyecto a medida",
     "custom_msg": "Describe tu proyecto e incluye tu correo o teléfono. Puedes adjuntar un archivo con 📎.",
-    "file_big": "El archivo pesa más de 10 MB. Envía uno más liviano."
+    "file_big": "Adjunta hasta 5 archivos, 10 MB en total.",
+    "q1": "Cuéntame de tu proyecto: ¿qué es y para qué se va a usar?",
+    "q2": "¿De qué material es y cuáles son las medidas o la cantidad de piezas aproximadas?",
+    "q3": "¿Qué tienes ya (bocetos, medidas, archivos 3D) y qué necesitas que te entreguemos? Adjunta archivos con 📎.",
+    "ack1": "Suena bien.",
+    "ack2": "Entendido, eso ayuda.",
+    "ack3": "Perfecto, gracias por los detalles.",
+    "file_added": "Recibido. Puedes adjuntar más o seguir escribiendo.",
+    "pick": "Gracias, lo anoté. Ahora elige una opción:"
   }
 };
 
@@ -246,7 +270,7 @@ function applyLanguage() {
   });
   const btn = document.getElementById("lang-switch");
   if (window.alCambiarIdioma) window.alCambiarIdioma();
-  if (btn) btn.innerText = ORDEN[(ORDEN.indexOf(lang) + 1) % 3].toUpperCase();
+  if (btn) btn.querySelectorAll("button").forEach(b => b.classList.toggle("activo", b.dataset.lang === lang));
 }
 
 function cargar(id) {
@@ -259,8 +283,9 @@ function cargar(id) {
 }
 
 document.addEventListener("click", e => {
-  if (e.target.closest("#lang-switch")) {
-    lang = ORDEN[(ORDEN.indexOf(lang) + 1) % 3];
+  const opcion = e.target.closest("#lang-switch button");
+  if (opcion) {
+    lang = opcion.dataset.lang;
     localStorage.setItem("lang", lang);
     applyLanguage();
   }
