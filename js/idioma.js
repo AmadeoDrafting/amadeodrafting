@@ -5,7 +5,7 @@ const TEXTOS = {
     "footer_line1": "Precision that",
     "footer_line2": "takes shape",
     "footer_quote": "Request a quote →",
-    "contact": "CONTACT",
+    "contact": "Please type your email or phone number. You can attach a file with 📎 first.",
     "links": "LINKS",
     "made_in": "MADE IN MONTRÉAL",
     "hero_line1": "Precision that",
@@ -56,7 +56,24 @@ const TEXTOS = {
     "need_contact": "Please provide your email or phone number so we can contact you.",
     "error": "Error connecting to AI.",
     "project": "project",
-    "projects": "projects"
+    "projects": "projects",
+    "ask_size": "Select project size:",
+    "ask_complex": "Select complexity:",
+    "ask_deadline": "Select deadline:",
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large",
+    "simple": "Simple",
+    "complex": "Complex",
+    "standard": "Standard",
+    "urgent": "Urgent",
+    "estimate": "Estimated time: {h} hours.\nEstimated cost: ${p} CAD.",
+    "want_quote": "Would you like a formal quote?",
+    "formal": "Request formal quote",
+    "adjust": "Adjust project",
+    "custom": "Custom project",
+    "custom_msg": "Describe your project and include your email or phone number. You can attach a file with 📎.",
+    "file_big": "The file is over 10 MB. Please send a smaller one."
   },
   "fr": {
     "bottom_text_1": "CONCEPTION MÉCANIQUE · DESSIN TECHNIQUE · MODÉLISATION 3D",
@@ -64,7 +81,7 @@ const TEXTOS = {
     "footer_line1": "La précision qui",
     "footer_line2": "prend forme",
     "footer_quote": "Demander un devis →",
-    "contact": "CONTACT",
+    "contact": "Écrivez votre courriel ou téléphone. Vous pouvez d’abord joindre un fichier avec 📎.",
     "links": "LIENS",
     "made_in": "FAIT À MONTRÉAL",
     "hero_line1": "La précision qui",
@@ -115,7 +132,24 @@ const TEXTOS = {
     "need_contact": "Veuillez indiquer votre courriel ou téléphone pour qu’on vous contacte.",
     "error": "Erreur de connexion avec l’assistant.",
     "project": "projet",
-    "projects": "projets"
+    "projects": "projets",
+    "ask_size": "Choisissez la taille du projet :",
+    "ask_complex": "Choisissez la complexité :",
+    "ask_deadline": "Choisissez le délai :",
+    "small": "Petit",
+    "medium": "Moyen",
+    "large": "Grand",
+    "simple": "Simple",
+    "complex": "Complexe",
+    "standard": "Standard",
+    "urgent": "Urgent",
+    "estimate": "Temps estimé : {h} heures.\nCoût estimé : {p} $ CAD.",
+    "want_quote": "Voulez-vous un devis officiel ?",
+    "formal": "Demander un devis officiel",
+    "adjust": "Modifier le projet",
+    "custom": "Projet sur mesure",
+    "custom_msg": "Décrivez votre projet et indiquez votre courriel ou téléphone. Vous pouvez joindre un fichier avec 📎.",
+    "file_big": "Le fichier dépasse 10 Mo. Envoyez-en un plus petit."
   },
   "es": {
     "bottom_text_1": "DISEÑO MECÁNICO · DIBUJO TÉCNICO · MODELADO 3D",
@@ -123,7 +157,7 @@ const TEXTOS = {
     "footer_line1": "Precisión que",
     "footer_line2": "toma forma",
     "footer_quote": "Pedir cotización →",
-    "contact": "CONTACTO",
+    "contact": "Escribe tu correo o teléfono. Antes puedes adjuntar un archivo con 📎.",
     "links": "ENLACES",
     "made_in": "HECHO EN MONTREAL",
     "hero_line1": "Precisión que",
@@ -174,7 +208,24 @@ const TEXTOS = {
     "need_contact": "Déjanos tu correo o teléfono para contactarte.",
     "error": "Error al conectar con el asistente.",
     "project": "proyecto",
-    "projects": "proyectos"
+    "projects": "proyectos",
+    "ask_size": "Elige el tamaño del proyecto:",
+    "ask_complex": "Elige la complejidad:",
+    "ask_deadline": "Elige el plazo:",
+    "small": "Pequeño",
+    "medium": "Mediano",
+    "large": "Grande",
+    "simple": "Sencillo",
+    "complex": "Complejo",
+    "standard": "Normal",
+    "urgent": "Urgente",
+    "estimate": "Tiempo estimado: {h} horas.\nCosto estimado: ${p} CAD.",
+    "want_quote": "¿Quieres una cotización formal?",
+    "formal": "Pedir cotización formal",
+    "adjust": "Ajustar proyecto",
+    "custom": "Proyecto a medida",
+    "custom_msg": "Describe tu proyecto e incluye tu correo o teléfono. Puedes adjuntar un archivo con 📎.",
+    "file_big": "El archivo pesa más de 10 MB. Envía uno más liviano."
   }
 };
 
@@ -194,6 +245,7 @@ function applyLanguage() {
     if (label) label.innerText = n + " " + t(n === 1 ? "project" : "projects") + " +";
   });
   const btn = document.getElementById("lang-switch");
+  if (window.alCambiarIdioma) window.alCambiarIdioma();
   if (btn) btn.innerText = ORDEN[(ORDEN.indexOf(lang) + 1) % 3].toUpperCase();
 }
 

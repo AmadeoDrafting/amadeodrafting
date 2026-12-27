@@ -85,6 +85,8 @@ padding:4px 6px;
 display:none;
 }
 
+.chat-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chat-options button{background:#fff;border:1px solid #ff4d00;color:#333;border-radius:20px;padding:8px 14px;cursor:pointer}
 </style>
 
 </head>
@@ -131,22 +133,7 @@ Shop drawings · SolidWorks · Structural steel · Millwork
 
 <div class="quote-chat">
 
-<div id="chat-messages" class="chat-messages">
-
-<div class="bot-message" data-key="bot_intro">
-Hi — I'm Amadeo Drafting’s intake assistant.  
-What type of drafting do you need?
-</div>
-
-<div class="chat-options">
-  <button onclick="sendMessage('shop drawings')" data-key="opt_shop">Shop Drawings</button>
-  <button onclick="sendMessage('3d modeling')" data-key="opt_3d">3D Modeling (SolidWorks)</button>
-  <button onclick="sendMessage('steel')" data-key="opt_steel">Structural Steel Detailing</button>
-  <button onclick="sendMessage('architecture')" data-key="opt_arch">Architectural Drafting</button>
-  <button onclick="sendMessage('custom project')" data-key="opt_custom">Custom Project</button>
-</div>
-
-</div>
+<div id="chat-messages" class="chat-messages"></div>
 
 <form 
 id="chat-form"
@@ -157,6 +144,7 @@ enctype="multipart/form-data"
 
 <input type="hidden" name="_subject" value="New Project Request - Amadeo Drafting">
 <input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" id="next-url">
 <input type="hidden" name="_template" value="table">
 
 <input type="hidden" name="message" id="final-message">
@@ -165,14 +153,13 @@ enctype="multipart/form-data"
 
 <label for="file-input" class="file-btn">📎</label>
 
-<input type="file" id="file-input" name="attachment" multiple>
+<input type="file" id="file-input" name="attachment">
 
 <input
 type="text"
 id="chat-input"
 data-key-placeholder="input_placeholder"
 placeholder="Type your reply..."
-required
 >
 
 <button type="submit" class="send-btn" data-key="send_btn">
@@ -193,182 +180,7 @@ Send
 
 <div id="footer"></div>
 
-<!-- CHAT IA -->
-<script>
-const form = document.getElementById("chat-form");
-const input = document.getElementById("chat-input");
-const chat = document.getElementById("chat-messages");
-
-const fileInput = document.getElementById("file-input");
-
-fileInput.addEventListener("change", function(){
-
-  if(fileInput.files.length === 0) return;
-
-  const file = fileInput.files[0];
-
-  const fileMsg = document.createElement("div");
-  fileMsg.className = "chat-file";
-
-  if(file.type.startsWith("image/")){
-    const img = document.createElement("img");
-    img.src = URL.createObjectURL(file);
-    img.style.maxWidth = "200px";
-    img.style.borderRadius = "6px";
-    fileMsg.appendChild(img);
-  } else {
-    fileMsg.innerText = "📎 " + file.name;
-  }
-
-  chat.appendChild(fileMsg);
-  chat.scrollTop = chat.scrollHeight;
-
-});
-
-form.addEventListener("submit", async function(e){
-  e.preventDefault();
-  sendMessage(input.value);
-});
-
-async function sendMessage(message){
-
-  if (!message.trim()) return;
-
-  document.getElementById("final-message").value += message + "\n";
-
-  // mensaje usuario
-  const userMsg = document.createElement("div");
-  userMsg.className = "user-message";
-  userMsg.innerText = message;
-  chat.appendChild(userMsg);
-
-  input.value = "";
-
-  removeOptions();
-
-  // mensaje bot (loading)
-  const botMsg = document.createElement("div");
-  botMsg.className = "bot-message";
-  botMsg.innerText = t("typing");
-  chat.appendChild(botMsg);
-
-  try {
-    const res = await fetch("https://chat-backend-lbgq.onrender.com/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ message })
-    });
-
-    const data = await res.json();
-    botMsg.innerText = data.reply;
-
-
-
-
-
-const hasEmail = message.includes("@");
-const hasPhone = /\d{6,}/.test(message);
-
-// intentar enviar si hay info suficiente
-if (fileInput.files.length > 0 || message.length > 30 || hasEmail || hasPhone) {
-
-  if (hasEmail || hasPhone) {
-
-    input.disabled = true;
-    const formData = new FormData(form);
-
-    await fetch(form.action, {
-      method: "POST",
-      body: formData
-    });
-
-    fileInput.value = "";
-    input.disabled = false;
-    
-
-    const successMsg = document.createElement("div");
-    successMsg.className = "bot-message";
-    successMsg.innerText = t("sent");
-
-    chat.appendChild(successMsg);
-
-    setTimeout(() => {
-      resetChat();
-    }, 2000);
-
-  } else {
-
-    const warnMsg = document.createElement("div");
-    warnMsg.className = "bot-message";
-    warnMsg.innerText = t("need_contact");
-
-    chat.appendChild(warnMsg);
-
-  }
-
-}
-
-    // mostrar botones dinámicos
-    if (data.options) {
-      showOptions(data.options);
-    }
-
-  } catch (error) {
-    botMsg.innerText = t("error");
-    input.disabled = false;
-  }
-
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function showOptions(options){
-  const container = document.createElement("div");
-  container.className = "chat-options";
-
-  options.forEach(option => {
-    const btn = document.createElement("button");
-    btn.innerText = option;
-
-    btn.onclick = () => {
-      sendMessage(option.toLowerCase());
-    };
-
-    container.appendChild(btn);
-  });
-
-  chat.appendChild(container);
-}
-
-function removeOptions(){
-  document.querySelectorAll(".chat-options").forEach(el => el.remove());
-}
-
-function resetChat(){
-
-  chat.innerHTML = `
-    <div class="bot-message" data-key="bot_intro">
-      Hi — I'm Amadeo Drafting’s intake assistant.  
-      What type of drafting do you need?
-    </div>
-
-    <div class="chat-options">
-      <button onclick="sendMessage('shop drawings')" data-key="opt_shop">Shop Drawings</button>
-      <button onclick="sendMessage('3d modeling')" data-key="opt_3d">3D Modeling (SolidWorks)</button>
-      <button onclick="sendMessage('steel')" data-key="opt_steel">Structural Steel Detailing</button>
-      <button onclick="sendMessage('architecture')" data-key="opt_arch">Architectural Drafting</button>
-      <button onclick="sendMessage('custom project')" data-key="opt_custom">Custom Project</button>
-    </div>
-  `;
-
-  document.getElementById("final-message").value = "";
-  document.getElementById("file-input").value = "";
-  applyLanguage();
-
-}
-  
-</script>
 <script src="js/idioma.js"></script>
+<script src="js/chat.js"></script>
 </body>
 </html>
